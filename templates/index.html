@@ -1,0 +1,218 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Annotation</title><style>
+*{box-sizing:border-box}
+body{font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;margin:0;padding:10px;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.container{width:100%;max-width:1400px;background:white;border-radius:12px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,0.2);height:90vh;display:flex;flex-direction:column}
+h2{text-align:center;color:#2c3e50;margin:0 0 15px 0;font-size:24px}
+h3{color:#2c3e50;margin:0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:2px solid #3498db;padding-bottom:8px;gap:20px}
+.header-left{flex:1}
+.header-right{display:flex;gap:15px;align-items:center;font-size:13px;color:#2c3e50}
+.progress{background:#e8f4f8;border-radius:6px;padding:8px 12px;font-size:12px;color:#2c3e50;font-weight:bold}
+.progress-bar{background:#ecf0f1;border-radius:4px;height:6px;margin-top:4px;overflow:hidden}
+.progress-fill{background:linear-gradient(90deg, #3498db 0%, #2980b9 100%);height:100%;border-radius:4px;transition:width 0.3s ease}
+.info{font-size:12px;color:#555}
+.selector{text-align:center;margin:40px 0}
+.selector p{margin:0 0 15px 0;font-size:16px;color:#2c3e50;font-weight:500}
+.selector select{padding:10px 12px;font-size:14px;border:2px solid #3498db;border-radius:6px;background:white;cursor:pointer}
+.selector button{padding:10px 25px;font-size:14px;background:linear-gradient(135deg, #3498db 0%, #2980b9 100%);color:white;border:none;border-radius:6px;cursor:pointer;margin-left:10px;transition:transform 0.2s, box-shadow 0.2s}
+.selector button:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(52, 152, 219, 0.4)}
+.main-content{display:flex;gap:20px;flex:1;min-height:0;margin:0 0 10px 0}
+.video-section{flex:0 0 60%;display:flex;flex-direction:column;background:#f9f9f9;padding:15px;border-radius:8px;min-height:0}
+.video-container{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+video{max-width:100%;max-height:100%;border-radius:6px;background:#000;outline:none !important;-webkit-focus-ring-color:transparent !important;box-shadow:none !important;-webkit-appearance:none;pointer-events:none}
+video:focus{outline:none !important;box-shadow:none !important}
+video:focus-visible{outline:none !important;box-shadow:none !important}
+.controls-hint{font-size:10px;color:#7f8c8d;margin-top:8px;text-align:center}
+.label-section{flex:0 0 40%;display:flex;flex-direction:column;background:#f9f9f9;padding:15px;border-radius:8px;min-height:0;overflow-y:auto}
+.labels{margin:0;border:none;background:transparent;padding:0}
+.labels>p{margin:0 0 12px 0;color:#2c3e50;font-weight:600;font-size:13px}
+.label-option{margin:6px 0;padding:8px 12px;border-radius:6px;background:white;border:2px solid #ecf0f1;cursor:pointer;transition:all 0.2s}
+.label-option:hover{background:#f0f8ff;border-color:#3498db;transform:translateX(3px)}
+.label-option input[type="radio"]{appearance:none;width:16px;height:16px;border:2px solid #3498db;border-radius:50%;cursor:pointer;margin-right:10px;vertical-align:middle;position:relative;display:inline-block}
+.label-option input[type="radio"]:checked{background:#3498db;border-color:#2980b9}
+.label-option input[type="radio"]:checked::after{content:'✓';position:absolute;top:-2px;left:2px;color:white;font-weight:bold;font-size:12px}
+.label-option label{display:flex;align-items:center;cursor:pointer;font-size:13px;color:#2c3e50;margin:0}
+.label-option label:hover{color:#3498db}
+.label-number{display:inline-block;min-width:24px;font-weight:bold;color:#3498db}
+.button-group{display:flex;gap:8px;margin-top:10px}
+.submit-btn,.back-btn{flex:1;padding:10px;font-size:13px;color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600;transition:transform 0.2s, box-shadow 0.2s}
+.submit-btn{background:linear-gradient(135deg, #27ae60 0%, #229954 100%)}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(39, 174, 96, 0.4)}
+.back-btn{background:linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%)}
+.back-btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(149, 165, 166, 0.4)}
+.complete{text-align:center;padding:40px 20px;color:#27ae60}
+.complete h2{color:#27ae60;font-size:32px;margin:0 0 10px 0}
+.complete p{font-size:14px;color:#7f8c8d;margin-bottom:20px}
+.complete-stats{background:#f0f8f0;padding:20px;border-radius:8px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.complete-stat{padding:15px;background:white;border-radius:6px;border-left:4px solid #27ae60}
+.complete-stat-number{font-size:28px;font-weight:bold;color:#27ae60}
+.complete-stat-label{font-size:12px;color:#7f8c8d;margin-top:5px}
+.home-btn{display:inline-block;margin-top:15px;padding:10px 25px;background:linear-gradient(135deg, #3498db 0%, #2980b9 100%);color:white;text-decoration:none;border-radius:6px;transition:transform 0.2s;font-size:14px}
+.home-btn:hover{transform:translateY(-2px)}
+.keyboard-hint{font-size:11px;color:#7f8c8d;margin-top:8px;padding:8px;background:#f5f5f5;border-radius:4px;border-left:3px solid #f39c12}
+</style></head>
+<body><div class="container">
+{% if start %}
+<h2>🏓 ピンポン打法アノテーション</h2>
+<div class="selector">
+<p>アノテータを選択してください</p>
+<select id="ann"><option>一松</option><option>靏田</option><option>伏木</option><option>A</option></select>
+<button onclick="location='/sample/'+document.getElementById('ann').value">開始</button>
+</div>
+{% elif complete %}
+<div class="complete">
+<h2>✓ 完了しました！</h2>
+<p>すべてのサンプルをアノテーションしました</p>
+<div class="complete-stats">
+<div class="complete-stat">
+<div class="complete-stat-number">{{completed}}</div>
+<div class="complete-stat-label">完了</div>
+</div>
+<div class="complete-stat">
+<div class="complete-stat-number">{{total}}</div>
+<div class="complete-stat-label">全体</div>
+</div>
+</div>
+<a href="/" class="home-btn">ホームに戻る</a>
+</div>
+{% else %}
+<div class="header">
+<div class="header-left">
+<h3>🏓 アノテータ: {{ann}}</h3>
+</div>
+<div class="header-right">
+<div class="progress">
+<div>{{completed}} / {{total}} ({{((completed/total)*100)|int}}%)</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width:{{((completed/total)*100)|int}}%"></div>
+</div>
+</div>
+<div class="info">📁 {{sample.category}} | 🎬 {{sample.file}}</div>
+</div>
+</div>
+
+<div class="main-content">
+<div class="video-section">
+<div class="video-container">
+<video id="v" controls muted loop tabindex="-1">
+<source src="/{{sample.path}}" type="video/mp4">
+</video>
+</div>
+<div class="controls-hint">Space: 再生/停止</div>
+</div>
+
+<div class="label-section">
+<form id="annotationForm" action="/save" method="post">
+<input type="hidden" name="ann" value="{{ann}}">
+<input type="hidden" name="category" value="{{sample.category}}">
+<input type="hidden" name="file" value="{{sample.file}}">
+
+<div class="labels">
+<p>📌 打法を選択してください</p>
+{% for label in labels %}
+<div class="label-option">
+<label><input type="radio" name="label" value="{{label}}" required><span class="label-number">{{loop.index}}</span> {{label}}</label>
+</div>
+{% endfor %}
+</div>
+
+<div class="keyboard-hint">
+  ⌨️ {{labels|length}}個: キー
+  {% if labels|length <= 9 %}
+    1-{{labels|length}}
+  {% elif labels|length <= 10 %}
+    1-9, 0
+  {% elif labels|length <= 11 %}
+    1-9, 0, -
+  {% else %}
+    1-9, 0, -, =
+  {% endif %}
+  | Enter: 保存 | Space: 再生
+</div>
+
+<div class="button-group">
+{% if prev_sample %}
+<button type="button" class="back-btn" onclick="goBack('{{ann}}')">⬅ 戻る</button>
+{% endif %}
+<button type="submit" class="submit-btn">💾 保存</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+function goBack(ann){
+  let form=document.createElement('form');
+  form.method='post';
+  form.action='/undo';
+  let input=document.createElement('input');
+  input.type='hidden';
+  input.name='ann';
+  input.value=ann;
+  form.appendChild(input);
+  document.body.appendChild(form);
+  form.submit();
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  let v=document.getElementById('v');
+  
+  // MutationObserver to constantly remove focus from video
+  let observer = new MutationObserver(function(){
+    if(document.activeElement === v){
+      document.body.focus();
+    }
+  });
+  observer.observe(document, { subtree: true, attributes: true });
+  
+  // Always keep focus on body, not video
+  document.body.focus();
+  v.addEventListener('focus', function(){
+    document.body.focus();
+  });
+  v.addEventListener('loadedmetadata', function(){
+    document.body.focus();
+  });
+  v.addEventListener('play', function(){
+    document.body.focus();
+  });
+  v.addEventListener('canplay', function(){
+    document.body.focus();
+  });
+  
+  // Autoplay
+  setTimeout(function(){
+    v.play();
+    document.body.focus();
+  }, 100);
+  
+  // Clear all radio button selections
+  let radios=document.querySelectorAll('input[name="label"]');
+  radios.forEach(function(radio){
+    radio.checked=false;
+  });
+});
+
+document.addEventListener('keydown', function(e){
+ if(e.target.tagName==='INPUT' && e.target.type==='text') return;
+ let radios=document.querySelectorAll('input[name="label"]');
+ // キーマッピング: 1-0, -, = で12個の選択肢に対応
+ let keyMap={'1':1,'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'0':10,'-':11,'=':12};
+ if(keyMap[e.key]){
+   let n=keyMap[e.key];
+   if(n<=radios.length){radios[n-1].checked=true;radios[n-1].scrollIntoView({behavior:'smooth',block:'nearest'});}
+ }
+ if(e.key==='Enter'){
+   if(document.querySelector('input[name="label"]:checked')){
+     document.getElementById('annotationForm').requestSubmit();
+   }
+ }
+ if(e.code==='Space'){
+   e.preventDefault();
+   let v=document.getElementById('v');
+   if(v.paused){v.play();}else{v.pause();}
+ }
+});
+</script>
+{% endif %}
+</div></body></html>
